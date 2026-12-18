@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<title>Power of Hustler v16.0</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#131722;--line:#252d3b;--gold:#d7ad55;--muted:#9aa5b5;--green:#39c98a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#111722,#080a0f 55%);color:#f5f6f8;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{font-size:21px;letter-spacing:.08em;margin:0;color:var(--gold)}.ver{border:1px solid #6b552c;color:var(--gold);border-radius:20px;padding:6px 10px;font-size:12px}
+.sub{color:var(--muted);margin:7px 0 20px}.hero{border:1px solid #554322;background:linear-gradient(120deg,#241d12,#151923);border-radius:18px;padding:18px;margin-bottom:16px}.hero strong{display:block;font-size:13px;color:var(--gold);letter-spacing:.1em}.hero p{color:#d5d9e1;line-height:1.5;margin:9px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}.metric small,.muted{color:var(--muted)}.metric b{display:block;font-size:20px;margin-top:6px}.section{font-size:16px;margin:2px 0 12px}.field{display:block;width:100%;margin-top:7px;background:#0b0f17;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+label{display:block;color:#cbd2dc;font-size:13px;margin:12px 0}.upload{border:1px dashed #806638;background:#11151e;border-radius:13px;padding:18px;text-align:center}.upload input{max-width:100%;margin-top:12px}.preview{display:none;width:100%;max-height:330px;object-fit:contain;margin-top:12px;border-radius:10px}
+button{border:0;border-radius:11px;padding:13px 16px;background:var(--gold);color:#17120a;font-weight:750;font-size:15px;width:100%;margin-top:12px}.notice{font-size:12px;line-height:1.5;color:var(--muted)}.status{padding:12px;border-radius:10px;background:#0c111a;border:1px solid var(--line);color:#d5dce7;line-height:1.5}.pill{display:inline-block;border-radius:20px;padding:5px 9px;background:#182b25;color:var(--green);font-size:11px}.footer{color:#778292;font-size:11px;text-align:center;margin-top:20px}
+@media(min-width:600px){main{padding-top:34px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+  <header class="brand"><h1>POWER OF HUSTLER</h1><span class="ver">VERSION 16.0</span></header>
+  <p class="sub">AI trading workspace · iPhone-ready web dashboard</p>
+  <section class="hero"><strong>TRADE WITH A PLAN. NOT A PROMISE.</strong><p>Upload a chart screenshot, prepare your analysis request, and review risk before considering a trade. Live AI analysis and broker execution are not connected in this starter version.</p></section>
+  <section class="grid">
+    <div class="card metric"><small>Daily target (aspirational)</small><b>R170–R3,500</b></div>
+    <div class="card metric"><small>Max risk / trade</small><b>$1</b></div>
+    <div class="card metric"><small>Daily loss stop</small><b>$5</b></div>
+    <div class="card metric"><small>Trading mode</small><b>Demo first</b></div>
+  </section>
+  <section class="card">
+    <h2 class="section">01 · Chart screenshot</h2>
+    <div class="upload"><div>Choose a chart screenshot from Photos</div><input id="shot" type="file" accept="image/*"><img id="preview" class="preview" alt="Selected chart screenshot preview"></div>
+    <label>Market / symbol<input class="field" id="symbol" placeholder="e.g. XAUUSD, BTCUSD, EURUSD"></label>
+    <label>Timeframe<select class="field" id="tf"><option>M1</option><option selected>M5</option><option>M15</option><option>H1</option><option>H4</option><option>D1</option></select></label>
+    <label>Broker / platform<input class="field" id="broker" placeholder="e.g. Exness MT5, Deriv"></label>
+    <button id="prepare">Prepare analysis request</button>
+    <div id="result" class="status" style="margin-top:12px" aria-live="polite">No analysis has been run. Select a screenshot to begin.</div>
+    <p class="notice">This starter page only previews your image and prepares the analysis details. It does not yet read the chart, generate real BUY/SELL signals, calculate live prices, or place trades.</p>
+  </section>
+  <section class="card">
+    <h2 class="section">02 · Signal review checklist</h2>
+    <p class="muted">A real connected analysis service should return these fields before a signal is considered:</p>
+    <div class="status">Direction: BUY / SELL / NO TRADE<br>Entry zone: pending AI connection<br>Stop loss: pending AI connection<br>Take profit: TP1 / TP2 / TP3<br>Reasoning and uncertainty: pending AI connection</div>
+  </section>
+  <section class="card">
+    <h2 class="section">03 · Safety rules</h2>
+    <p class="notice">Start on demo. Keep risk at or below the configured $1 per-trade limit and stop for the day at a $5 loss. A daily profit target is not guaranteed; the system must be allowed to return NO TRADE. Never share broker passwords, API secrets, or one-time codes in a screenshot or chat.</p>
+    <span class="pill">LIVE TRADING DISABLED</span>
+  </section>
+  <div class="footer">POWER OF HUSTLER v16.0 · Starter dashboard · Not financial advice</div>
+</main>
+<script>
+const input=document.getElementById('shot'),preview=document.getElementById('preview'),result=document.getElementById('result');
+let selected=false;
+input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f){preview.style.display='none';selected=false;return}if(!f.type.startsWith('image/')){result.textContent='Please choose an image file.';return}preview.src=URL.createObjectURL(f);preview.style.display='block';selected=true;result.textContent='Screenshot loaded locally. No image has been sent to a server.'});
+document.getElementById('prepare').addEventListener('click',()=>{if(!selected){result.textContent='Please choose a chart screenshot first.';return}const s=document.getElementById('symbol').value.trim()||'Not specified';const t=document.getElementById('tf').value;const b=document.getElementById('broker').value.trim()||'Not specified';result.textContent=`Analysis request prepared: ${s} · ${t} · ${b}. The AI analysis backend is not connected yet, so no trading signal or price levels can be produced.`});
+</script></body></html>
